@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: rose-after-dark
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: FRIENDS_ROOM_CODE
+        generateValue: true
+      - key: FRIENDS_PASSWORD
+        generateValue: true
+      - key: HER_PRIVATE_CODE
+        generateValue: true
+      - key: ADMIN_PASSWORD
+        generateValue: true
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
